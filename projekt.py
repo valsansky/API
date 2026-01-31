@@ -1,6 +1,6 @@
 import requests
-import numpy as np
 from auth import get_token
+import random
 
 from tkinter import *
 from tkinter import ttk
@@ -48,30 +48,6 @@ popup = None            # current Listbox popup
 popup_entry = None      # entry associated with popup
 popup_results = []      # results shown in popup
 
-#parametre for krav
-colors = ["rød","grøn","blå"]
-albumSange = [str((i+1)*5) for i in range(3)]
-årstal = [str(1990+i*5) for i in range(8)]
-letters = [chr(ord("a")+i) for i in range(26)]
-
-requirements = [
-    "Album cover indeholder " + np.random.choice(colors),
-    "Album med " + np.random.choice(["over", "under"]) + " " + np.random.choice(albumSange) + " sange",
-    "Album udgevet " + np.random.choice(["før", "efter"]) + " år " + np.random.choice(årstal),
-    "Sang har" + np.random.choice(["", " ikke"]) + " Explicit mark",
-    "Spotify popularity rating " + np.random.choice(["over", "under"]) + " 50",
-    "Album navn starter med",
-    "frikort",
-    "frikort",
-    "frikort"
-]
-
-possibleRequirements = [_ for _ in requirements]
-
-currentRequirements = []
-
-print(currentRequirements)
-
 # Titles for columns (A..I) and rows (1..3)
 col_titles = [chr(ord('A')+i) for i in range(3)]
 row_titles = [str(i+1) for i in range(3)]
@@ -116,7 +92,7 @@ for r in range(3):
         e.bind("<FocusIn>", on_focus_in)
         e.bind("<KeyRelease>", schedule_search)
         e.bind("<Return>", on_return)
-
+        
 def do_search(entry_widget):
     # perform a Spotify search for the text in entry_widget
     query = entry_widget.get().strip()
@@ -223,22 +199,6 @@ def hide_popup():
     popup = None
     popup_entry = None
     popup_results = []
-"""
-# optional: a simple button to print chosenSongs for debugging
-def print_chosen():
-    for r in range(3):
-        row = []
-        for c in range(3):
-            t = chosenSongs[r][c]
-            if t:
-                row.append(f"{t.get('name')} — {t.get('artists',[{}])[0].get('name')}")
-            else:
-                row.append("None")
-        print(row)
-
-print_btn = ttk.Button(mainframe, text="Print chosenSongs", command=print_chosen)
-print_btn.grid(row=10, column=0, columnspan=10, pady=(8,0))
-"""
 # --- Game criteria and UI controls ---
 # Define available criteria options (exclude 'Any' for random assignment)
 CRITERIA_OPTIONS = [
@@ -256,8 +216,6 @@ CRITERIA_OPTIONS = [
 # store selected criteria for rows and columns (will be randomized)
 col_criteria = [None] * 3
 row_criteria = [None] * 3
-
-import random
 
 def randomize_criteria():
     # avoid contradictory intersections (e.g., Name with >10 letters vs odd)
